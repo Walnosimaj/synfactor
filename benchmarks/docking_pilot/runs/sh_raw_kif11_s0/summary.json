@@ -1,0 +1,40 @@
+{
+  "method": "SpaceHASTEN-style adapted ExtraTrees product-weighted",
+  "not_native_spacehasten": true,
+  "target": "kif11",
+  "seed": 0,
+  "budget": 10000,
+  "submitted_calls": 10000,
+  "unique_queried_products": 10000,
+  "duplicate_attempts": 0,
+  "setup_seconds": 0.14185136003652588,
+  "run_seconds": 85.33752831700258,
+  "objective_column": "kif11_glide_raw",
+  "direction": "minimize",
+  "nonfinite_raw_score_policy": 0.0,
+  "nonfinite_calls": 179,
+  "warmstart": "unchanged 32 per reaction with product-weighted allocation; all queries charged",
+  "eligibility": "no chemistry/docking-success prefilter",
+  "diagnostics": {
+    "reaction_counts": {},
+    "allocation_entropy": 0.500850135351926,
+    "top_reaction_share": 0.3941,
+    "duplicate_attempt_count": 0,
+    "random_fallback_count": 0,
+    "allocator": "product_weighted",
+    "reaction_probabilities": {},
+    "inner_optimizer": "spacehasten_iterative",
+    "n_inner_optimizers": 42
+  },
+  "space_semantics": "legacy SynthonSpace for optimizer, preserving original reused-ID SMILES lookup",
+  "source": {
+    "repository": "/home/mirekl/SynthonBench_ICML/synthon_bench",
+    "commit": "1bbd06afe080468b85d3cc96fb5665d4549dff74",
+    "loaded_source_sha256": {
+      "/home/mirekl/SynthonBench_ICML/synthon_bench/src/synthon_bench/baselines/spacehasten_iterative.py": "621d94e4a554ffc6a2307e5a7e8340b45be5ff6fbf08d16840d44a477ba9ddab",
+      "/home/mirekl/SynthonBench_ICML/synthon_bench/src/synthon_bench/baselines/global_routing.py": "679d8a4cbf897e87184e817e983d439d409ab02bbef0f0a714d6d381978a7d1c",
+      "/home/mirekl/SynthonBench_ICML/synthon_bench/src/synthon_bench/api/assembly.py": "c195bf7ea259b470b9d65bd608c590f5639431c240c2efff3318e7a8f1e653c2",
+      "/home/mirekl/SynthonBench_ICML/synthon_bench/src/synthon_bench/api/space.py": "4a402747e4bb5ca406ed78d9e9bdbf1a3f1a9a9759402f93a958beab5095934e"
+    }
+  }
+}
