@@ -46,7 +46,7 @@ not isolated performance benchmarks. They exclude teacher/model preparation.
 ![Initial comparison across 24 outputs](comparison.png)
 
 [PDF figure](comparison.pdf) · [All metrics](metrics.csv) ·
-[Per-reaction metrics](per_reaction_metrics.csv) · [Both-tail retrieval](retrieval.csv)
+[Both-tail retrieval](retrieval.csv)
 
 ## Constrained retrieval
 
@@ -87,9 +87,7 @@ one group, whose template needs additional atom accounting. Counts describe
 syntactic combinations conditional on successful assembly, without product
 deduplication or an exhaustive invalid-assembly audit.
 
-[Exactness audit](descriptor_additivity.csv) ·
-[Pilot histogram counts](descriptor_histograms.json) ·
-[Larger-space HAC result](full_space_hac.json).
+Only aggregate comparisons are distributed.
 
 ## Scientific reading
 
@@ -112,4 +110,4 @@ fitted-additive and APEX cached scores. See [checks](integrity_checks.json),
 [APEX provenance](apex_provenance.json), [CP training curves](training.json),
 [APEX surrogate curve](apex_surrogate_training.json),
 [APEX factorization curve](apex_factorizer_training.json), and
-[environment versions](environment.json) and [source/input hashes](source_hashes.json).
+[environment versions](environment.json).

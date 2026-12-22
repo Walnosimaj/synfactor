@@ -17,8 +17,8 @@ from teachers import RDKitTeacher, OpenADMETTeacher
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--space", type=Path, default=DATA / "synthon_space_1M.tsv")
-    p.add_argument("--reactions", type=Path, default=DATA / "reactions.tsv")
+    p.add_argument("--space", type=Path, default=DATA / "uspto_demo_1m_v1.tsv")
+    p.add_argument("--reactions", type=Path, default=DATA / "uspto_demo_1m_v1.reactions.tsv")
     p.add_argument("--teacher", choices=["rdkit", "openadmet"], default="rdkit")
     p.add_argument("--repository", default="herg-chemeleon-baseline")
     p.add_argument("--model-dir", type=Path)

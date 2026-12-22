@@ -44,8 +44,8 @@ def prepare(out, seed):
             raise ValueError("Cached split uses a different seed; use a new output directory")
         return
     start = time.perf_counter()
-    frame = pd.read_csv(DATA / "synthon_space_1M.tsv", sep="\t", dtype={"reaction_id": str, "synthon_id": str})
-    schemas = pd.read_csv(DATA / "reactions.tsv", sep="\t", dtype={"reaction_id": str}).set_index("reaction_id").Reaction.to_dict()
+    frame = pd.read_csv(DATA / "uspto_demo_1m_v1.tsv", sep="\t", dtype={"reaction_id": str, "synthon_id": str})
+    schemas = pd.read_csv(DATA / "uspto_demo_1m_v1.reactions.tsv", sep="\t", dtype={"reaction_id": str}).set_index("reaction_id").Reaction.to_dict()
     groups, rng = slot_groups(frame), np.random.default_rng(seed)
     dis = sorted(rng.choice([r for r, ss in groups.items() if len(ss) == 2], 6, replace=False))
     selected = dis + sorted(r for r, ss in groups.items() if len(ss) == 3)
@@ -96,7 +96,7 @@ def prepare(out, seed):
     products.to_csv(out / "products.csv", index=False)
     np.savez_compressed(out / "basis.npz", basis=basis, refs=refs)
     dump(out / "design.json", {
-        "seed": seed, "space_sha256": hashlib.sha256((DATA / "synthon_space_1M.tsv").read_bytes()).hexdigest(),
+        "seed": seed, "space_sha256": hashlib.sha256((DATA / "uspto_demo_1m_v1.tsv").read_bytes()).hexdigest(),
         "reactions": selected, "tuples": len(products), "unique_products": products.smiles.nunique(),
         "synthon_rows": len(synthons), "basis_unique_products": len(basis_smiles),
         "split_unique_products": products.drop_duplicates("smiles").split.value_counts().to_dict(),

@@ -207,8 +207,7 @@ additional targets and a native SpaceHASTEN comparison remain outstanding.
 ## Artifacts
 
 `results.csv` separates matched raw, stronger-control, historical-different-
-objective and surrogate-scale groups. `runs/` bundles compressed ordered query
-traces, configurations, timing/fit histories, score summaries and exact solver
+objective and surrogate-scale groups. `runs/` bundles configurations, timings, score summaries and exact solver
 bounds for fresh runs. Large product/fingerprint caches remain outside Git.
 `manifest.json` records source and trace hashes; `environment.json` records
 training and evaluation environments. The evaluation RDKit version differs

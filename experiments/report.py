@@ -110,7 +110,7 @@ def main():
     environment = {name: importlib.metadata.version(name) for name in ("torch", "numpy", "pandas", "scipy", "rdkit", "tensorboard", "matplotlib")}
     environment.update(cuda=torch.version.cuda, gpu=torch.cuda.get_device_name() if torch.cuda.is_available() else None)
     dump(args.report / "environment.json", environment)
-    sources = list(Path("experiments").glob("*.py")) + [Path(n) for n in ("model.py", "chemistry.py", "teachers.py", "data/reactions.tsv", "data/synthon_space_1M.tsv")]
+    sources = list(Path("experiments").glob("*.py")) + [Path(n) for n in ("model.py", "chemistry.py", "teachers.py", "data/uspto_demo_1m_v1.reactions.tsv", "data/uspto_demo_1m_v1.tsv")]
     dump(args.report / "source_hashes.json", {str(p): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(sources)})
     import matplotlib
     matplotlib.use("Agg")

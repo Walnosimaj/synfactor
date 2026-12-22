@@ -1,5 +1,7 @@
 # Benchmark records
 
+These historical results predate the USPTO example. Per-route traces and reaction-level inputs are excluded.
+
 - `rtx4090_herg.json`: original 2026-11-13 measurements behind the README's
   large-scale extrapolations. Use `teacher` and `cp16_distinct` for the table.
   The older `cp16` field timed repeated reuse of one tile; the distinct sweep

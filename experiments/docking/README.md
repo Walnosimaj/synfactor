@@ -5,7 +5,7 @@ charged oracle queries. It starts with 1,000 random products, then repeats
 fit → score the space → acquire 1,000 products nine times. The total budget is
 10,000 unique product IDs. This is separate from the fixed ADMET-teacher demo.
 
-The [initial results and query traces](../../benchmarks/docking_pilot/README.md)
+The [initial results](../../benchmarks/docking_pilot/README.md)
 compare against unchanged archived GA-DCSO implementations and separately label
 adapted SpaceHASTEN and historical comparisons.
 

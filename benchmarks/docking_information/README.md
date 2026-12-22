@@ -51,6 +51,6 @@ Repeat for `kif11`, `pyrd`, `tgfr1` and seeds 0,1. Solver time is limited per op
 
 ## Included records
 
-`cells/` contains six configurations, run summaries, evaluation summaries, compressed ordered query traces and compressed per-round fit/information histories. Traces contain only call number, cached row index, hexadecimal benchmark product ID and observed utility. **No molecular structures, product fingerprint arrays or vendor synthon files are included.** The existing baseline evidence is preserved in the [original pilot](../docking_pilot/README.md).
+`cells/` contains configurations and aggregate summaries. The existing baseline evidence is preserved in the [original pilot](../docking_pilot/README.md).
 
 `audit.json` verifies all queried utilities against the charged oracle, unique query counts and unchanged source hashes. `paired.csv` records raw scores, GPDiv, OPDiv bounds/status, runtime and information gains for every pair. The code tests cover oracle isolation, diminishing information for duplicate features, unlabeled batch conditioning, determinant-lemma agreement and stable singular feature designs.

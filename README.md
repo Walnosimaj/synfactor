@@ -76,19 +76,17 @@ pip install -r requirements.txt
 
 python prepare.py --out runs/rdkit
 python train.py --data runs/rdkit
-python score.py --cache runs/rdkit/factors.npz --reaction GROUP_ID --top-k 20
+python score.py --cache runs/rdkit/factors.npz --reaction r1 --top-k 20
 ```
 
 This offline demo uses Morgan counts plus four RDKit descriptors as synthon
 inputs, and **assembled-product RDKit Crippen logP** as the target. It
 demonstrates fitting and caching; it is not an hERG model.
 
-The bundled SynthonOR slice has **6,273 synthon records, 42 reactions and 990,829
-combinations**, including two three-component reactions. The default run samples
-3,000 products. Our CPU run obtained **test Spearman 0.977** on 614 products;
-training took about 7 seconds after preparation. This is an easy descriptor
-demonstration, not evidence of comparable ADMET accuracy.
-[Recorded demo results](benchmarks/demo_rdkit_metrics.json).
+The [USPTO demo](data/README.md) contains 11,570 rows across 30 two-component
+and two three-component groups, with 1,000,000 combinations. The default run
+samples 3,000 products. Use a fresh output directory when changing datasets.
+Historical research results elsewhere in this repository use different inputs.
 
 Outputs in `runs/rdkit/`:
 
@@ -102,7 +100,7 @@ Outputs in `runs/rdkit/`:
 For a three-synthon example:
 
 ```bash
-python score.py --cache runs/rdkit/factors.npz --reaction GROUP_ID --top-k 20
+python score.py --cache runs/rdkit/factors.npz --reaction r31 --top-k 20
 ```
 
 `score.py` streams matrix blocks and keeps only top-k values. Add `--minimize`
@@ -123,16 +121,9 @@ pip install -r requirements-openadmet.txt
 python prepare.py --teacher openadmet --repository herg-chemeleon-baseline \
   --samples 3000 --device cuda --out runs/herg
 python train.py --data runs/herg --device cuda
-python score.py --cache runs/herg/factors.npz --reaction GROUP_ID \
+python score.py --cache runs/herg/factors.npz --reaction r1 \
   --minimize --device cuda --out runs/herg/hits.csv
 ```
-
-The fresh-environment example obtained **hERG test Spearman 0.886** on 614
-products (584 two-component, 30 three-component). Encoding its 2,732 unique
-capped synthons took 1.5 seconds; labeling 3,000 assembled products took 2.7
-seconds on the RTX 4090. Download/loading and chemistry preparation are separate.
-[Example metrics](benchmarks/demo_herg_metrics.json) and
-[preparation timings](benchmarks/demo_herg_dataset.json).
 
 Use `--device cpu` throughout without CUDA. To reuse an existing model, add
 `--model-dir /path/to/model` to `prepare.py`; the path may contain
@@ -222,7 +213,7 @@ The exact learned matrices used for the large two-slot benchmark are bundled
 as a 1.8 MB [factor-only fixture](benchmarks/herg_two_slot_factors.npz), with
 [provenance/hashes](benchmarks/herg_two_slot_factors.json). No full-library
 structures or teacher checkpoint are included. This fixture is separate from
-the small SynthonOR chemistry demo.
+the USPTO example.
 
 ```bash
 python benchmark.py --device cuda --out runs/gpu_kernel.json
@@ -288,7 +279,7 @@ Credit to Jackson Burns and collaborators for
 [OpenADMET team](https://github.com/OpenADMET/openadmet-models) for the released
 models, and [Chemprop](https://github.com/chemprop/chemprop) for molecular message
 passing. See the [hERG model card](https://huggingface.co/openadmet/herg-chemeleon-baseline).
-The example space and reaction schemas come from
+The USPTO example space and assembly rules are shared with
 [SynthonOR](https://github.com/mireklzicar/synthonor); attribution/hashes are in
 [data/README.md](data/README.md). Code is MIT licensed; upstream weights retain
 their own licenses. CP factorization is an established method; the focus here

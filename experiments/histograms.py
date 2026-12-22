@@ -55,8 +55,8 @@ def main():
 
     # An exact HAC control on supported bundled schemas, without enumeration.
     # Establish atom conservation from the actual reaction SMARTS first.
-    frame = pd.read_csv(DATA / "synthon_space_1M.tsv", sep="\t", dtype={"reaction_id": str})
-    schemas = pd.read_csv(DATA / "reactions.tsv", sep="\t", dtype={"reaction_id": str}).set_index("reaction_id").Reaction.to_dict()
+    frame = pd.read_csv(DATA / "uspto_demo_1m_v1.tsv", sep="\t", dtype={"reaction_id": str})
+    schemas = pd.read_csv(DATA / "uspto_demo_1m_v1.reactions.tsv", sep="\t", dtype={"reaction_id": str}).set_index("reaction_id").Reaction.to_dict()
     start = time.perf_counter()
     hac = np.array([sum(a.GetAtomicNum() > 1 and a.GetAtomicNum() not in CONNECTORS
                         for a in Chem.MolFromSmiles(s).GetAtoms()) for s in frame.smiles])

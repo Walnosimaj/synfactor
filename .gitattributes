@@ -1,2 +1,1 @@
-# Keep the upstream example table byte-identical for its provenance hash.
-data/synthon_space_1M.tsv -text whitespace=cr-at-eol
+data/*.tsv text eol=lf
